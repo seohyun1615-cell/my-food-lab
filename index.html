@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Food Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #261811;
+      --bg-dark-elevated: #332118;
+      --cream-bg: #FAF5EE;
+      --cream-card: #FFFDF9;
+      --cream-soft: #F3E9DC;
+      --cream-border: #E2D3C1;
+      --brown-deep: #3B2316;
+      --brown-mid: #6E4730;
+      --brown-warm: #9C6B4B;
+      --caramel: #C48A5A;
+      --caramel-light: #DFB58C;
+      --text-main: #2E1C12;
+      --text-sub: #6F584A;
+      --text-muted: #988274;
+      --success: #4F7759;
+      --danger: #B24A3F;
+      --shadow-card: 0 10px 28px rgba(24, 13, 7, 0.22);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(rgba(223, 181, 140, 0.14) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(250, 245, 238, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      min-height: 100vh;
+    }
+
+    .serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Gingham Check Pattern Accent */
+    .gingham-strip {
+      height: 10px;
+      width: 100%;
+      background-color: #FAF5EE;
+      background-image:
+        linear-gradient(90deg, rgba(156, 107, 75, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(156, 107, 75, 0.22) 50%, transparent 50%);
+      background-size: 16px 16px;
+    }
+
+    /* Top Navigation Header */
+    header.app-header {
+      background: linear-gradient(180deg, #1E120C 0%, #2B1B13 100%);
+      border-bottom: 1px solid rgba(223, 181, 140, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: #FFFDF9;
+      border: 1.5px solid #EAD7C3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      padding: 3px;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      color: #FAF5EE;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 253, 249, 0.07);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(223, 181, 140, 0.18);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #E7D6C4;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: rgba(250, 245, 238, 0.12);
+      color: #FFFDF9;
+    }
+
+    .nav-btn.active {
+      background: #FAF5EE;
+      color: #3B2316;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .sync-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(250, 245, 238, 0.08);
+      border: 1px solid rgba(223, 181, 140, 0.24);
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: #EAD8C5;
+      font-size: 0.78rem;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #86C191;
+      box-shadow: 0 0 8px #86C191;
+    }
+    .sync-dot.syncing { background: #E7B668; box-shadow: 0 0 8px #E7B668; }
+    .sync-dot.error { background: #E2786D; box-shadow: 0 0 8px #E2786D; }
+
+    /* Container */
+    main.container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Lab Notebook Sheet Card */
+    .notebook-panel {
+      background: var(--cream-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--cream-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      background-color: var(--cream-soft);
+      background-image:
+        linear-gradient(90deg, rgba(156, 107, 75, 0.08) 50%, transparent 50%),
+        linear-gradient(rgba(156, 107, 75, 0.08) 50%, transparent 50%);
+      background-size: 18px 18px;
+      padding: 18px 24px;
+      border-bottom: 1.5px dashed var(--cream-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--brown-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 24px;
+    }
+
+    /* Summary Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(19, 10, 5, 0.16);
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-image: radial-gradient(var(--caramel) 1.5px, transparent 1.5px);
+      background-size: 7px 7px;
+      opacity: 0.45;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+      line-height: 1.1;
+    }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-input, .select-input, .text-input, .textarea-input {
+      background: #FFFDF9;
+      border: 1px solid #D8C5B0;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus, .select-input:focus, .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--brown-warm);
+      box-shadow: 0 0 0 3px rgba(156, 107, 75, 0.16);
+    }
+
+    .search-input { flex: 1; min-width: 220px; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--brown-deep);
+      color: #FAF5EE;
+    }
+    .btn-primary:hover { background: #523220; transform: translateY(-1px); }
+
+    .btn-warm {
+      background: var(--brown-warm);
+      color: #FFFDF9;
+    }
+    .btn-warm:hover { background: #84573B; }
+
+    .btn-outline {
+      background: #FFFDF9;
+      color: var(--brown-deep);
+      border: 1px solid #CBB59D;
+    }
+    .btn-outline:hover { background: var(--cream-soft); }
+
+    .btn-danger {
+      background: #FDF2F1;
+      color: var(--danger);
+      border: 1px solid #E5B7B2;
+    }
+    .btn-danger:hover { background: #F9E2DF; }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    /* Log Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .log-card {
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .log-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(59, 35, 22, 0.14);
+    }
+
+    .log-card-thumb {
+      height: 165px;
+      background-color: var(--cream-soft);
+      background-image: radial-gradient(rgba(156, 107, 75, 0.25) 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--cream-border);
+    }
+
+    .log-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-placeholder {
+      text-align: center;
+      color: var(--brown-warm);
+      font-size: 0.82rem;
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(38, 24, 17, 0.86);
+      color: #FAF5EE;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-sample {
+      background: #FAF5EE;
+      color: var(--brown-deep);
+      border: 1px solid var(--brown-warm);
+    }
+
+    .log-card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .log-title {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--brown-deep);
+      font-weight: 700;
+    }
+
+    .log-goal {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .chip {
+      background: var(--cream-soft);
+      border: 1px solid var(--cream-border);
+      color: var(--brown-mid);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .log-card-footer {
+      padding: 12px 18px;
+      background: #F8F1E7;
+      border-top: 1px solid var(--cream-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Layout */
+    .form-section {
+      background: #FFFDF9;
+      border: 1px solid var(--cream-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-section-title {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      color: var(--brown-deep);
+      border-bottom: 1.5px solid var(--cream-soft);
+      padding-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brown-mid);
+    }
+
+    .textarea-input {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .scratchpad-box {
+      background: #FFF9EE;
+      border: 1.5px dashed #C48A5A;
+    }
+
+    /* Dynamic Rows Table */
+    .dynamic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+
+    .dynamic-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--brown-mid);
+      padding: 8px;
+      background: var(--cream-soft);
+      border-bottom: 1px solid var(--cream-border);
+    }
+
+    .dynamic-table td {
+      padding: 6px;
+      border-bottom: 1px solid #EFE4D6;
+    }
+
+    .dynamic-table input, .dynamic-table select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #D8C5B0;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background: #FFFDF9;
+    }
+
+    /* Sensory Rating Sliders */
+    .sensory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .sensory-item {
+      background: var(--cream-bg);
+      border: 1px solid var(--cream-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .sensory-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+    }
+
+    .sensory-score-badge {
+      background: var(--brown-warm);
+      color: #FFFDF9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brown-warm);
+      cursor: pointer;
+    }
+
+    /* Photo Upload Grid */
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .photo-item {
+      border: 1px solid var(--cream-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--cream-bg);
+      position: relative;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-item input {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--cream-border);
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      background: #FFFDF9;
+    }
+
+    .photo-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(38, 24, 17, 0.8);
+      color: #FFF;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    /* Detail View & Radar Chart */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .detail-layout { grid-template-columns: 1fr; }
+    }
+
+    .radar-box {
+      background: #FFFDF9;
+      border: 1px solid var(--cream-border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* Compare View */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .compare-col {
+      background: #FFFDF9;
+      border: 1px solid var(--cream-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: #FFFDF9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--cream-border);
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--cream-border);
+      font-size: 0.86rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: var(--cream-soft);
+      color: var(--brown-deep);
+      width: 180px;
+    }
+
+    /* Dictionary Cards */
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .term-card {
+      background: #FFFDF9;
+      border: 1px solid var(--cream-border);
+      border-left: 5px solid var(--brown-warm);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #2B1B13;
+      color: #FAF5EE;
+      border: 1px solid #C48A5A;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print / PDF Portfolio Styling */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #1F140E !important;
+      }
+      header.app-header, .gingham-strip, .no-print, #view-dashboard, #view-editor, #view-compare, #view-dictionary, #view-export {
+        display: none !important;
+      }
+      #view-detail {
+        display: block !important;
+      }
+      main.container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .notebook-panel {
+        box-shadow: none !important;
+        border: 1px solid #CBB59D !important;
+        border-radius: 8px !important;
+      }
+      .print-only-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #3B2316;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+        color: #3B2316;
+      }
+    }
+
+    .print-only-header { display: none; }
+  </style>
+</head>
+<body>
+  <div class="gingham-strip"></div>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchView('dashboard')">
+        <div class="brand-badge">
+          <!-- Cupcake Icon Matching Uploaded Reference -->
+          <svg viewBox="0 0 120 120" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-label="Cupcake Icon">
+            <!-- Cherry stem -->
+            <path d="M58 34 C58 21, 67 16, 75 18" fill="none" stroke="#B79882" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Frosting outer & fill -->
+            <path d="M36 62 C23 62, 19 48, 30 40 C35 36, 44 37, 49 33 C54 29, 66 29, 71 33 C76 37, 85 36, 90 40 C101 48, 97 62, 84 62 Z" fill="#F8D9E8" stroke="#B79882" stroke-width="6.5" stroke-linejoin="round"/>
+            <!-- Cherry -->
+            <circle cx="60" cy="36" r="8.5" fill="#F7C7DE" stroke="#B79882" stroke-width="5.5"/>
+            <!-- Cupcake wrapper -->
+            <path d="M31 62 L39 98 C40 102, 44 104, 49 104 L71 104 C76 104, 80 102, 81 98 L89 62 Z" fill="#E6D5BE" stroke="#B79882" stroke-width="6.5" stroke-linejoin="round"/>
+            <!-- Wrapper vertical ridges -->
+            <path d="M43 65 L48 101 M54 65 L56 101 M66 65 L64 101 M77 65 L72 101" stroke="#CBB79E" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="serif-title">My Food Lab</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="dashboard" onclick="switchView('dashboard')">📒 실습 아카이브</button>
+        <button class="nav-btn" data-tab="editor" onclick="openNewLogEditor()">✍️ 새 일지 작성</button>
+        <button class="nav-btn" data-tab="compare" onclick="switchView('compare')">⚖️ 기록 비교</button>
+        <button class="nav-btn" data-tab="dictionary" onclick="switchView('dictionary')">📖 전공 용어사전</button>
+        <button class="nav-btn" data-tab="export" onclick="switchView('export')">☁️ 백업 · 동기화</button>
+      </nav>
+
+      <div class="sync-pill" id="syncStatusPill" title="Google Sheets 동기화 상태">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncStatusText">Google Sheets 연결됨</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="notebook-panel">
+        <div class="panel-header">
+          <h2>🗂️ 실습 · 실험 일지 목록</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="syncFromCloud(true)">🔄 시트에서 새로고침</button>
+            <button class="btn btn-primary btn-sm" onclick="openNewLogEditor()">+ 새 실습 일지 기록</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="filter-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="품목명, 과목명, 재료, 실패 원인, 메모 키워드 검색..." oninput="renderDashboard()" />
+            <select id="categoryFilter" class="select-input" onchange="renderDashboard()">
+              <option value="ALL">전체 카테고리</option>
+              <option value="제과">제과</option>
+              <option value="제빵">제빵</option>
+              <option value="식품실험">식품실험</option>
+              <option value="기타">기타</option>
+            </select>
+            <select id="sampleFilter" class="select-input" onchange="renderDashboard()">
+              <option value="ALL">전체 시료 구분</option>
+              <option value="기준 레시피(대조군)">기준 레시피(대조군)</option>
+              <option value="조건 변경(실험군)">조건 변경(실험군)</option>
+              <option value="단독 실습">단독 실습</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="logsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DETAIL & PDF VIEW ==================== -->
+    <section id="view-detail" class="hidden">
+      <div class="notebook-panel">
+        <div class="panel-header no-print">
+          <h2>📄 실습 일지 상세 리포트</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="switchView('dashboard')">← 목록으로</button>
+            <button class="btn btn-outline btn-sm" id="detailEditBtn">✏️ 수정하기</button>
+            <button class="btn btn-warm btn-sm" onclick="window.print()">🖨️ 개별 PDF 저장 (포트폴리오 출력)</button>
+            <button class="btn btn-danger btn-sm" id="detailDeleteBtn">🗑️ 삭제</button>
+          </div>
+        </div>
+        <div class="panel-body" id="detailContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EDITOR VIEW ==================== -->
+    <section id="view-editor" class="hidden">
+      <div class="notebook-panel">
+        <div class="panel-header">
+          <h2 id="editorTitle">✍️ 새 실습 일지 작성</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="switchView('dashboard')">← 취소</button>
+            <button class="btn btn-primary btn-sm" onclick="saveLogForm()">💾 일지 저장 & 시트 동기화</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <input type="hidden" id="editLogId" />
+
+          <!-- 현장 퀵 메모 -->
+          <div class="form-section scratchpad-box">
+            <h3 class="form-section-title">📝 실습실 현장 퀵 메모 (임시 메모장 붙여넣기)</h3>
+            <div class="form-group">
+              <textarea id="f_scratchpad" class="textarea-input" placeholder="실습 중에 스마트폰 메모장에 급하게 적어둔 수치, 반죽 상태, 교수님 피드백 등을 그대로 붙여넣고 아래 칸에 정리해 보세요. (예: 160(섭씨) 또는 160(도) 입력 시 자동으로 160℃ 변환)"></textarea>
+            </div>
+          </div>
+
+          <!-- 1. 기본 정보 -->
+          <div class="form-section">
+            <h3 class="form-section-title">1. 기본 실습 · 실험 정보</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">실습 날짜 *</label>
+                <input type="date" id="f_date" class="text-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">과목명 *</label>
+                <input type="text" id="f_subject" class="text-input" placeholder="예: 제과제빵학실습, 식품가공학실험" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">실습 품목명(실습명) *</label>
+                <input type="text" id="f_title" class="text-input" placeholder="예: 버터별 휘낭시에 비교 실험" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">카테고리</label>
+                <select id="f_category" class="select-input">
+                  <option value="제과">제과</option>
+                  <option value="제빵">제빵</option>
+                  <option value="식품실험">식품실험</option>
+                  <option value="기타">기타</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">시료/반죽 구분 (비교 실험용)</label>
+                <select id="f_sampleType" class="select-input">
+                  <option value="단독 실습">단독 실습</option>
+                  <option value="기준 레시피(대조군)">기준 레시피(대조군)</option>
+                  <option value="조건 변경(실험군)">조건 변경(실험군)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">함께 실험한 팀원</label>
+                <input type="text" id="f_team" class="text-input" placeholder="예: 2조 (김OO, 이OO) / 개인 실습" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">실습 장소</label>
+                <input type="text" id="f_location" class="text-input" placeholder="예: 제과제빵실습실 302호" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">보관 방법</label>
+                <input type="text" id="f_storage" class="text-input" placeholder="예: 실온 밀폐용기 보관 (3일), 냉동 보관" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">실습 목표</label>
+                <input type="text" id="f_goal" class="text-input" placeholder="이번 실습에서 익히고자 하는 핵심 기술이나 목표" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">실험 목적 (비교 변인 · 확인하고자 하는 원리)</label>
+                <input type="text" id="f_experimentPurpose" class="text-input" placeholder="예: 발효버터와 일반버터 사용에 따른 풍미, 기공, 수분감 차이 비교" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 재료 및 배합량 (g, ml 전용) -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span>2. 재료 및 배합량 (단위: g / ml)</span>
+              <div class="section-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="undoIngredientBtn" onclick="undoDeletedRow('ingredient')" style="display:none;">↩ 이전 삭제 복구</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addIngredientRow()">+ 재료 추가</button>
+              </div>
+            </h3>
+            <table class="dynamic-table">
+              <thead>
+                <tr>
+                  <th style="width:36%;">재료명</th>
+                  <th style="width:20%;">중량 / 용량</th>
+                  <th style="width:14%;">단위</th>
+                  <th style="width:22%;">비고 (브랜드/전처리 등)</th>
+                  <th style="width:8%;">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientRows"></tbody>
+            </table>
+          </div>
+
+          <!-- 3. 공정 및 실험 변수 -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span>3. 공정 · 실험 변수 및 수율 측정</span>
+              <div class="section-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="toggleFinalWeightBtn" onclick="toggleFinalWeightSection()">+ 최종 중량 추가하기</button>
+                <button type="button" class="btn btn-outline btn-sm" id="undoProcessBtn" onclick="undoDeletedRow('process')" style="display:none;">↩ 이전 삭제 복구</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addProcessVarRow()">+ 측정 변수 추가</button>
+              </div>
+            </h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0; margin-bottom:12px;">
+              💡 온도 입력 시 <code>(섭씨)</code> 또는 <code>(도)</code>를 적으면 자동으로 <strong>℃</strong> 기호로 변환됩니다. (예: <code>160(섭씨)</code> → <code>160℃</code>)
+            </p>
+
+            <div class="form-grid" style="margin-bottom:16px;">
+              <div class="form-group">
+                <label class="form-label">반죽 총 중량 (g)</label>
+                <input type="number" step="0.1" id="f_totalWeight" class="text-input" placeholder="예: 650" oninput="calcYieldMetrics()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">분할 개수 (개)</label>
+                <input type="number" step="1" id="f_splitCount" class="text-input" placeholder="예: 12" oninput="calcYieldMetrics()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">개당 분할 중량 (g) [자동계산]</label>
+                <input type="text" id="f_unitWeight" class="text-input" readonly style="background:#F3E9DC;" />
+              </div>
+            </div>
+
+            <div class="form-grid hidden" id="finalWeightGroup" style="margin-bottom:16px; background:#FAF5EE; padding:12px; border-radius:10px; border:1px dashed var(--cream-border);">
+              <div class="form-group">
+                <label class="form-label">굽기/조리 후 최종 중량 (g)</label>
+                <input type="number" step="0.1" id="f_finalWeight" class="text-input" placeholder="예: 572" oninput="calcYieldMetrics()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">굽기/조리 손실률 (%) [자동계산]</label>
+                <input type="text" id="f_bakingLoss" class="text-input" readonly style="background:#F3E9DC;" />
+              </div>
+            </div>
+
+            <table class="dynamic-table">
+              <thead>
+                <tr>
+                  <th style="width:34%;">공정 / 측정 항목 (온도·시간·pH·Brix 등)</th>
+                  <th style="width:28%;">측정값 / 조건</th>
+                  <th style="width:30%;">세부 메모</th>
+                  <th style="width:8%;">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="processVarRows"></tbody>
+            </table>
+
+            <div class="form-group" style="margin-top:14px;">
+              <label class="form-label">제조 및 실험 과정 (순서별 레시피 기록)</label>
+              <textarea id="f_recipeSteps" class="textarea-input" style="min-height:120px;" placeholder="1. 버터를 태워 헤이즐넛 색(뵈르 누아제트)이 나면 45(섭씨)까지 식힌다.&#10;2. 흰자와 설탕을 거품이 나지 않게 섞은 뒤 가루류를 체 쳐 넣는다..."></textarea>
+            </div>
+          </div>
+
+          <!-- 4. 관능 평가 (육각형 레이더 차트 연동) -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span>4. 결과 평가 · 관능 평가 (0.5점 단위)</span>
+              <div class="section-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="undoSensoryBtn" onclick="undoDeletedRow('sensory')" style="display:none;">↩ 이전 삭제 복구</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addSensoryItem()">+ 평가 항목 추가</button>
+              </div>
+            </h3>
+            <p style="font-size:0.8rem; color:var(--text-sub); margin-top:0;">
+              기본 6개 항목(맛, 식감, 색깔, 부피, 냄새, 구움색)은 따뜻한 브라운 톤의 <strong>육각형 레이더 차트</strong>로 자동 시각화됩니다.
+            </p>
+            <div class="sensory-grid" id="sensoryGrid"></div>
+          </div>
+
+          <!-- 5. 사진 기록 -->
+          <div class="form-section">
+            <h3 class="form-section-title">
+              <span>5. 실습 상황 · 단면 · 결과 사진 기록</span>
+              <label class="btn btn-warm btn-sm" style="margin:0;">
+                📷 사진 추가하기
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotoUpload(event)" />
+              </label>
+            </h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0;">
+              사진은 용량을 자동 최적화하여 브라우저와 JSON 백업 파일에 안전하게 저장됩니다.
+            </p>
+            <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+          </div>
+
+          <!-- 6. 고찰 및 피드백 -->
+          <div class="form-section">
+            <h3 class="form-section-title">6. 결과 분석 · 고찰 및 소감문</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">✅ 잘된 점 (성공 요인)</label>
+                <textarea id="f_wellDone" class="textarea-input" placeholder="원하는 색감, 식감, 수율이 잘 나온 이유를 적어보세요."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">🔍 실패 원인 분석</label>
+                <textarea id="f_failureAnalysis" class="textarea-input" placeholder="기공이 크거나 퍽퍽함, 퍼짐 현상 등 아쉬웠던 점의 과학적/공정적 원인"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">🛠️ 다음 실습 개선점 (보완할 점)</label>
+                <textarea id="f_improvement" class="textarea-input" placeholder="다음에 다시 만든다면 온도, 시간, 배합을 어떻게 바꿀지 기록"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">💭 실습 소감문</label>
+                <textarea id="f_reflection" class="textarea-input" placeholder="오늘 실습을 통해 느낀 점과 배운 점"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button class="btn btn-outline" onclick="switchView('dashboard')">← 취소</button>
+            <button class="btn btn-primary" onclick="saveLogForm()">💾 일지 저장 & Google Sheets 동기화</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. COMPARE VIEW ==================== -->
+    <section id="view-compare" class="hidden">
+      <div class="notebook-panel">
+        <div class="panel-header">
+          <h2>⚖️ 이전 실습 · 실험 기록 나란히 비교하기</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid" style="margin-bottom:16px;">
+            <div class="form-group">
+              <label class="form-label">비교 기준 일지 A</label>
+              <select id="compareSelectA" class="select-input" onchange="renderCompareView()"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">비교 대상 일지 B</label>
+              <select id="compareSelectB" class="select-input" onchange="renderCompareView()"></select>
+            </div>
+          </div>
+          <div id="compareResultArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DICTIONARY VIEW ==================== -->
+    <section id="view-dictionary" class="hidden">
+      <div class="notebook-panel">
+        <div class="panel-header">
+          <h2>📖 나만의 전공 용어 사전</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-section" style="background:#FAF5EE;">
+            <h3 class="form-section-title" id="termFormTitle">➕ 새 전공 용어 직접 등록하기</h3>
+            <input type="hidden" id="editTermId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">용어명 (한글) *</label>
+                <input type="text" id="t_termKo" class="text-input" placeholder="예: 뵈르 누아제트 (태운 버터)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">영문 / 원어 표기</label>
+                <input type="text" id="t_termEn" class="text-input" placeholder="예: Beurre Noisette" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">과목 분류</label>
+                <input type="text" id="t_subject" class="text-input" placeholder="예: 제과제빵학, 식품위생학, 식품화학" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">관련 실습 일지 연결</label>
+                <select id="t_relatedLog" class="select-input"></select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">나만의 뜻풀이 및 핵심 정리 *</label>
+                <textarea id="t_definition" class="textarea-input" placeholder="수업 시간에 배운 정의와 실습에서 어떻게 적용되는지 내 언어로 직접 정리해 보세요."></textarea>
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" class="btn btn-outline hidden" id="cancelTermEditBtn" onclick="resetTermForm()">수정 취소</button>
+              <button type="button" class="btn btn-primary" id="saveTermBtn" onclick="saveTerm()">💾 용어 사전에 저장</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="termSearchInput" class="search-input" placeholder="용어명, 영문, 과목, 뜻풀이 검색..." oninput="renderDictionary()" />
+            <select id="termSubjectFilter" class="select-input" onchange="renderDictionary()">
+              <option value="ALL">전체 과목</option>
+            </select>
+          </div>
+
+          <div class="term-grid" id="termGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXPORT & SYNC VIEW ==================== -->
+    <section id="view-export" class="hidden">
+      <div class="notebook-panel">
+        <div class="panel-header">
+          <h2>☁️ 데이터 백업 · 복원 & Google Sheets 동기화 관리</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-section">
+            <h3 class="form-section-title">1. Google Apps Script 실시간 동기화 설정</h3>
+            <p style="font-size:0.85rem; color:var(--text-sub); margin-top:0;">
+              배포하신 Google Apps Script 웹 앱 URL이 기본값으로 내장되어 있습니다. 일지나 용어를 저장할 때마다 Google Sheets(<code>실습일지</code>, <code>용어사전</code> 탭)에 자동 반영됩니다.
+            </p>
+            <div class="form-group">
+              <label class="form-label">연동된 Apps Script 웹 앱 URL</label>
+              <input type="text" id="gasUrlInput" class="text-input" />
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="saveGasUrl()">URL 저장</button>
+              <button class="btn btn-warm" onclick="syncFromCloud(true)">⬇️ Google Sheets에서 불러오기</button>
+              <button class="btn btn-primary" onclick="syncToCloud(true)">⬆️ 현재 데이터 Google Sheets로 덮어쓰기</button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title">2. 기기 간 이동 및 안전 백업 (JSON / CSV)</h3>
+            <p style="font-size:0.85rem; color:var(--text-sub); margin-top:0;">
+              <strong>JSON 전체 백업</strong>에는 실습 사진까지 모두 포함되므로, 집 PC와 학교 노트북 간 사진을 포함해 옮길 때 가장 안전합니다.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="exportJSON()">📦 전체 데이터 JSON 백업 다운로드 (사진 포함)</button>
+              <button class="btn btn-outline" onclick="exportCSV()">📊 실습 일지 요약 CSV 다운로드 (엑셀용)</button>
+              <label class="btn btn-warm" style="margin:0;">
+                📂 JSON 백업 파일 불러오기
+                <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== DEFAULT CONFIG & SAMPLE DATA ====================
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycby_OQ7TehupDMprCUDh7bwsjvf_LcIpZ-9BD_C2l_cklCQ9vP1V_YGiFsAiOvXeUJfg/exec";
+    const STORAGE_KEY_LOGS = "myfoodlab_logs_v1";
+    const STORAGE_KEY_TERMS = "myfoodlab_terms_v1";
+    const STORAGE_KEY_URL = "myfoodlab_gas_url_v1";
+    const STUDENT_NAME = "함서현";
+
+    const DEFAULT_SENSORY_LABELS = ["맛", "식감", "색깔", "부피", "냄새", "구움색"];
+
+    const SAMPLE_LOGS = [
+      {
+        id: "sample-log-1",
+        date: "2026-11-18",
+        subject: "제과제빵학실습",
+        title: "고메 발효버터 휘낭시에 (대조군)",
+        category: "제과",
+        sampleType: "기준 레시피(대조군)",
+        goal: "뵈르 누아제트(태운 버터)의 적정 온도와 반죽 휴지 시간에 따른 배꼽 형성 원리 이해",
+        experimentPurpose: "발효버터와 일반 무염버터 사용 시 풍미 및 기공 조직감 비교를 위한 기준 시료 제작",
+        team: "2조 (함서현, 김지민)",
+        location: "제과제빵실습실 302호",
+        storage: "완전 냉각 후 실온 밀폐용기 보관 (3일)",
+        totalWeight: "540",
+        splitCount: "12",
+        unitWeight: "45.0",
+        finalWeight: "",
+        bakingLoss: "",
+        scratchpad: "버터 태울 때 거품 걷어내고 헤이즐넛 향 올라올 때 바로 불 끄기! 반죽 온도 45℃ 맞춰서 투입함.",
+        ingredients: [
+          { name: "무염 발효버터(고메)", amount: "150", unit: "g", note: "갈색화 후 사용" },
+          { name: "달걀 흰자", amount: "150", unit: "g", note: "실온 상태" },
+          { name: "설탕", amount: "110", unit: "g", note: "백설탕" },
+          { name: "꿀", amount: "20", unit: "g", note: "보습력 강화" },
+          { name: "아몬드 분말", amount: "60", unit: "g", note: "체 쳐서 사용" },
+          { name: "박력분", amount: "50", unit: "g", note: "체 쳐서 사용" }
+        ],
+        processVars: [
+          { name: "버터 가열 최종 온도", value: "165℃", note: "헤이즐넛 브라운 색 발현" },
+          { name: "반죽 냉장 휴지", value: "60분 (4℃)", note: "글루텐 안정화 및 전분 수화" },
+          { name: "오븐 굽기 (윗불/아랫불)", value: "190℃ / 180℃ (14분)", note: "컨벡션 오븐 예열 완료 후 투입" }
+        ],
+        recipeSteps: "1. 냄비에 발효버터를 넣고 중약불에서 끓여 갈색 침전물이 생기고 고소한 향이 나면 얼음물에 받쳐 식힌다.\n2. 볼에 흰자, 설탕, 꿀을 넣고 거품이 과하게 나지 않도록 푼다.\n3. 체 친 아몬드 분말과 박력분을 넣고 가루기가 없을 때까지 섞는다.\n4. 45℃로 식힌 태운 버터를 2~3회 나누어 유화시키며 섞는다.\n5. 짤주머니에 담아 냉장 휴지 1시간 후 틀에 80% 팬닝하여 굽는다.",
+        sensory: [
+          { label: "맛", score: 4.5 },
+          { label: "식감", score: 4.5 },
+          { label: "색깔", score: 5.0 },
+          { label: "부피", score: 4.0 },
+          { label: "냄새", score: 5.0 },
+          { label: "구움색", score: 4.5 }
+        ],
+        photos: [],
+        wellDone: "버터 온도를 45℃에 정확히 맞춰 투입해 유화가 안정적으로 이루어졌고, 겉은 바삭하고 속은 촉촉한 식감이 잘 구현됨.",
+        failureAnalysis: "틀 가장자리 버터 코팅이 다소 두꺼워 바닥면 기포가 미세하게 발생함.",
+        improvement: "다음 실험에서는 철판 이형제를 얇게 붓으로 펴 바른 뒤 팬닝하여 바닥면 매끄러움을 개선할 예정.",
+        reflection: "버터의 유지방 풍미가 구움과자의 향에 결정적인 영향을 준다는 것을 직접 확인했다.",
+        updatedAt: "2026-11-18T18:30:00Z"
+      },
+      {
+        id: "sample-log-2",
+        date: "2026-11-25",
+        subject: "식품가공학실험",
+        title: "당도(Brix) 및 pH 조건별 사과 펙틴 겔화 비교",
+        category: "식품실험",
+        sampleType: "조건 변경(실험군)",
+        goal: "잼 제조 시 당 농도와 산도(pH)가 고메톡실 펙틴(HMP) 겔 형성에 미치는 영향 측정",
+        experimentPurpose: "적정 당도(65 Brix)와 저당도(45 Brix) 조건의 겔 강도 및 이수(Syneresis) 현상 비교",
+        team: "2조 (함서현, 박소연)",
+        location: "식품가공실험실 205호",
+        storage: "열탕 소독 유리병 밀봉 후 냉장 보관",
+        totalWeight: "500",
+        splitCount: "2",
+        unitWeight: "250.0",
+        finalWeight: "",
+        bakingLoss: "",
+        scratchpad: "굴절당도계 65 Brix 도달 시점 확인, 구연산 첨가 후 pH 3.1 측정됨. 45 Brix 시료는 겔화가 약해 흐르는 성질 보임.",
+        ingredients: [
+          { name: "사과 퓨레", amount: "300", unit: "g", note: "초기 당도 12.5 Brix" },
+          { name: "백설탕", amount: "190", unit: "g", note: "목표 당도 65 Brix 보정" },
+          { name: "고메톡실 펙틴 분말", amount: "5", unit: "g", note: "설탕 일부와 선혼합" },
+          { name: "구연산 용액(50%)", amount: "5", unit: "ml", note: "pH 조절용" }
+        ],
+        processVars: [
+          { name: "가열 농축 온도", value: "104.5℃", note: "스푼 테스트 병행" },
+          { name: "최종 당도 (Brix)", value: "65.2 Brix", note: "디지털 굴절당도계 측정" },
+          { name: "최종 산도 (pH)", value: "3.15", note: "pH 미터기 측정" }
+        ],
+        recipeSteps: "1. 사과 퓨레를 스테인리스 냄비에 넣고 중불로 가열한다.\n2. 펙틴 분말과 설탕 30g을 미리 섞어 덩어리지지 않게 퓨레에 투입한다.\n3. 나머지 설탕을 나누어 넣으며 104℃ 부근까지 농축한다.\n4. 목표 당도(65 Brix) 도달 직전 구연산 용액을 넣고 1분간 더 끓인 뒤 소독된 병에 충전한다.",
+        sensory: [
+          { label: "맛", score: 4.5 },
+          { label: "식감", score: 4.5 },
+          { label: "색깔", score: 4.0 },
+          { label: "부피", score: 4.0 },
+          { label: "냄새", score: 4.0 },
+          { label: "구움색", score: 3.5 }
+        ],
+        photos: [],
+        wellDone: "펙틴을 설탕과 미리 혼합해 투입함으로써 뭉침 없이 매끄러운 졸 상태가 형성되었고, pH 3.15에서 탄력 있는 겔이 완성됨.",
+        failureAnalysis: "농축 후반부 교반 속도가 다소 느려 냄비 바닥에 미세한 갈변 흔적이 생김.",
+        improvement: "60 Brix 이후부터는 약불로 줄이고 실리콘 주걱으로 바닥을 긁어가며 연속 교반할 것.",
+        reflection: "고메톡실 펙틴의 수소결합과 소수성 상호작용을 위해 당(탈수제)과 산(전하 중화)의 균형이 필수적임을 수치로 검증했다.",
+        updatedAt: "2026-11-25T17:10:00Z"
+      }
+    ];
+
+    const SAMPLE_TERMS = [
+      {
+        id: "sample-term-1",
+        termKo: "뵈르 누아제트 (태운 버터)",
+        termEn: "Beurre Noisette",
+        subject: "제과제빵학",
+        definition: "무염버터를 가열하여 수분을 증발시키고 우유 고형분(유단백·유당)을 마이야르 반응시켜 헤이즐넛 색과 고소한 견과류 향을 낸 버터. 휘낭시에나 마들렌의 깊은 풍미를 내는 핵심 공정이다.",
+        relatedLogIds: "sample-log-1",
+        updatedAt: "2026-11-18T19:00:00Z"
+      },
+      {
+        id: "sample-term-2",
+        termKo: "이수 현상",
+        termEn: "Syneresis",
+        subject: "식품가공학",
+        definition: "겔(Gel) 구조가 수축하면서 내부에 갇혀 있던 액체(수분)가 밖으로 빠져나오는 현상. 잼 제조 시 산도가 지나치게 높거나(pH 2.8 이하) 펙틴 결합이 불안정할 때 발생한다.",
+        relatedLogIds: "sample-log-2",
+        updatedAt: "2026-11-25T17:30:00Z"
+      },
+      {
+        id: "sample-term-3",
+        termKo: "수분활성도",
+        termEn: "Water Activity (Aw)",
+        subject: "식품위생학",
+        definition: "식품 중 미생물이 생육에 이용할 수 있는 자유수의 비율(0~1.0). 일반적인 세균은 Aw 0.90 이하, 효모는 0.88 이하, 곰팡이는 0.80 이하에서 증식이 억제되어 저장성 판단의 핵심 지표가 된다.",
+        relatedLogIds: "",
+        updatedAt: "2026-11-28T10:00:00Z"
+      }
+    ];
+
+    // ==================== STATE ====================
+    let logs = [];
+    let terms = [];
+    let currentPhotos = [];
+    let currentDetailId = null;
+    let deletedHistory = {
+      ingredient: [],
+      process: [],
+      sensory: []
+    };
+
+    // ==================== AUTO CELSIUS CONVERSION ====================
+    function convertTempShortcut(text) {
+      return String(text ?? "").replace(/(\d+(?:\.\d+)?)\s*\((?:섭씨|도)\)/g, "$1℃");
+    }
+
+    document.addEventListener("input", (e) => {
+      const target = e.target;
+      if (!target) return;
+      if (target.matches("input[type='text'], textarea")) {
+        const before = target.value;
+        const after = convertTempShortcut(before);
+        if (before !== after) {
+          const start = target.selectionStart;
+          const diff = after.length - before.length;
+          target.value = after;
+          if (typeof start === "number") {
+            const pos = Math.max(0, start + diff);
+            target.setSelectionRange(pos, pos);
+          }
+        }
+      }
+    });
+
+    // ==================== INIT ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_GAS_URL;
+      document.getElementById("gasUrlInput").value = savedUrl;
+
+      loadLocalData();
+      renderAll();
+      syncFromCloud(false);
+    });
+
+    function loadLocalData() {
+      const rawLogs = localStorage.getItem(STORAGE_KEY_LOGS);
+      const rawTerms = localStorage.getItem(STORAGE_KEY_TERMS);
+
+      if (rawLogs) {
+        try { logs = JSON.parse(rawLogs); } catch (e) { logs = [...SAMPLE_LOGS]; }
+      } else {
+        logs = [...SAMPLE_LOGS];
+        saveLocalData();
+      }
+
+      if (rawTerms) {
+        try { terms = JSON.parse(rawTerms); } catch (e) { terms = [...SAMPLE_TERMS]; }
+      } else {
+        terms = [...SAMPLE_TERMS];
+        saveLocalData();
+      }
+    }
+
+    function saveLocalData() {
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+      localStorage.setItem(STORAGE_KEY_TERMS, JSON.stringify(terms));
+    }
+
+    function renderAll() {
+      renderDashboard();
+      populateCompareSelects();
+      renderDictionary();
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchView(viewName) {
+      ["dashboard", "detail", "editor", "compare", "dictionary", "export"].forEach(v => {
+        document.getElementById("view-" + v).classList.add("hidden");
+      });
+      document.getElementById("view-" + viewName).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === viewName);
+      });
+
+      if (viewName === "dashboard") renderDashboard();
+      if (viewName === "compare") {
+        populateCompareSelects();
+        renderCompareView();
+      }
+      if (viewName === "dictionary") renderDictionary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    // ==================== CLOUD SYNC (GOOGLE SHEETS) ====================
+    function setSyncState(state, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncStatusText");
+      dot.className = "sync-dot" + (state === "syncing" ? " syncing" : state === "error" ? " error" : "");
+      label.textContent = text;
+    }
+
+    function getGasUrl() {
+      return (localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_GAS_URL).trim();
+    }
+
+    function saveGasUrl() {
+      const val = document.getElementById("gasUrlInput").value.trim();
+      localStorage.setItem(STORAGE_KEY_URL, val);
+      showToast("Google Apps Script URL이 저장되었습니다.");
+    }
+
+    async function syncFromCloud(manual = false) {
+      const url = getGasUrl();
+      if (!url) return;
+      setSyncState("syncing", "시트 동기화 확인 중...");
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.status === "ok") {
+          if (Array.isArray(data.logs) && data.logs.length > 0) {
+            const localPhotoMap = {};
+            logs.forEach(l => { localPhotoMap[l.id] = l.photos || []; });
+
+            logs = data.logs.map(row => ({
+              id: row.id || ("log-" + Date.now() + Math.random()),
+              date: formatDateOnly(row.date),
+              subject: row.subject || "",
+              title: row.title || "",
+              category: row.category || "기타",
+              sampleType: row.sampleType || "단독 실습",
+              goal: row.goal || "",
+              experimentPurpose: row.experimentPurpose || "",
+              team: row.team || "",
+              location: row.location || "",
+              storage: row.storage || "",
+              totalWeight: row.totalWeight || "",
+              splitCount: row.splitCount || "",
+              unitWeight: row.unitWeight || "",
+              finalWeight: row.finalWeight || "",
+              bakingLoss: row.bakingLoss || "",
+              scratchpad: row.scratchpad || "",
+              ingredients: safeJsonParse(row.ingredientsJson, []),
+              processVars: safeJsonParse(row.processVarsJson, []),
+              recipeSteps: row.recipeSteps || "",
+              sensory: safeJsonParse(row.sensoryJson, DEFAULT_SENSORY_LABELS.map(l => ({ label: l, score: 4 }))),
+              photos: localPhotoMap[row.id] || [],
+              wellDone: row.wellDone || "",
+              failureAnalysis: row.failureAnalysis || "",
+              improvement: row.improvement || "",
+              reflection: row.reflection || "",
+              updatedAt: row.updatedAt || new Date().toISOString()
+            }));
+          } else if (logs.length > 0) {
+            await syncToCloud(false);
+          }
+
+          if (Array.isArray(data.terms) && data.terms.length > 0) {
+            terms = data.terms.map(t => ({
+              id: t.id || ("term-" + Date.now() + Math.random()),
+              termKo: t.termKo || "",
+              termEn: t.termEn || "",
+              subject: t.subject || "",
+              definition: t.definition || "",
+              relatedLogIds: t.relatedLogIds || "",
+              updatedAt: t.updatedAt || new Date().toISOString()
+            }));
+          }
+
+          saveLocalData();
+          renderAll();
+          setSyncState("ok", "Google Sheets 동기화 완료");
+          if (manual) showToast("Google Sheets에서 최신 데이터를 불러왔습니다.");
+        } else {
+          throw new Error(data.message || "응답 오류");
+        }
+      } catch (err) {
+        console.warn("Cloud fetch warning:", err);
+        setSyncState("error", "오프라인 / 로컬 저장 모드");
+        if (manual) showToast("시트 연결을 확인해 주세요. 현재 로컬 저장소로 작동 중입니다.");
+      }
+    }
+
+    async function syncToCloud(manual = false) {
+      const url = getGasUrl();
+      if (!url) return;
+      setSyncState("syncing", "Google Sheets 저장 중...");
+
+      const serializedLogs = logs.map(l => ({
+        ...l,
+        ingredientsJson: JSON.stringify(l.ingredients || []),
+        processVarsJson: JSON.stringify(l.processVars || []),
+        sensoryJson: JSON.stringify(l.sensory || [])
+      }));
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ logs: serializedLogs, terms: terms })
+        });
+        setSyncState("ok", "Google Sheets 저장 완료");
+        if (manual) showToast("Google Sheets에 데이터가 안전하게 저장되었습니다.");
+      } catch (err) {
+        console.error(err);
+        setSyncState("error", "시트 전송 실패 (로컬 보관됨)");
+        if (manual) showToast("시트 전송 중 오류가 발생했으나 브라우저에 안전하게 저장되었습니다.");
+      }
+    }
+
+    function safeJsonParse(str, fallback) {
+      if (!str) return fallback;
+      if (typeof str === "object") return str;
+      try { return JSON.parse(str); } catch (e) { return fallback; }
+    }
+
+    function formatDateOnly(val) {
+      if (!val) return "";
+      const s = String(val);
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const d = new Date(val);
+      if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+      return s;
+    }
+
+    // ==================== DASHBOARD ====================
+    function renderDashboard() {
+      const totalLogs = logs.length;
+      const bakingCount = logs.filter(l => l.category === "제과" || l.category === "제빵").length;
+      const expCount = logs.filter(l => l.category === "식품실험").length;
+      const totalTerms = terms.length;
+
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">누적 실습 · 실험 일지</div>
+          <div class="stat-value">${totalLogs}건</div>
+          <div class="stat-sub">포트폴리오 아카이브 기록</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">제과 · 제빵 실습</div>
+          <div class="stat-value">${bakingCount}건</div>
+          <div class="stat-sub">배합 · 굽기 · 발효 기록</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">식품실험 · 분석</div>
+          <div class="stat-value">${expCount}건</div>
+          <div class="stat-sub">pH · Brix · 물성 비교</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">나만의 전공 용어사전</div>
+          <div class="stat-value">${totalTerms}개</div>
+          <div class="stat-sub">직접 정리한 핵심 전공 개념</div>
+        </div>
+      `;
+
+      const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const catFilter = document.getElementById("categoryFilter").value;
+      const sampleFilter = document.getElementById("sampleFilter").value;
+
+      const filtered = logs
+        .filter(l => {
+          if (catFilter !== "ALL" && l.category !== catFilter) return false;
+          if (sampleFilter !== "ALL" && l.sampleType !== sampleFilter) return false;
+          if (!keyword) return true;
+          const blob = [
+            l.title, l.subject, l.goal, l.experimentPurpose, l.failureAnalysis,
+            l.wellDone, l.reflection, ...(l.ingredients || []).map(i => i.name)
+          ].join(" ").toLowerCase();
+          return blob.includes(keyword);
+        })
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      const grid = document.getElementById("logsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:42px 16px; color:var(--text-muted);">
+          조건에 일치하는 실습 일지가 없습니다. 상단의 <strong>[+ 새 실습 일지 기록]</strong> 버튼을 눌러 첫 기록을 남겨보세요!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(log => {
+        const avgScore = calcAverageSensory(log.sensory);
+        const firstPhoto = (log.photos && log.photos.length > 0) ? log.photos[0].dataUrl : null;
+        const topVars = (log.processVars || []).slice(0, 2);
+
+        return `
+          <article class="log-card">
+            <div class="log-card-thumb" onclick="openDetailView('${log.id}')" style="cursor:pointer;">
+              ${firstPhoto
+                ? `<img src="${firstPhoto}" alt="${escapeHtml(log.title)}" />`
+                : `<div class="thumb-placeholder">🧁<br/><span>${escapeHtml(log.category)} Lab Note</span></div>`}
+              <div class="badge-row">
+                <span class="badge">${escapeHtml(log.category)}</span>
+                <span class="badge badge-sample">${escapeHtml(log.sampleType || "단독 실습")}</span>
+              </div>
+            </div>
+            <div class="log-card-body">
+              <div class="log-meta">
+                <span>📅 ${escapeHtml(log.date)}</span>
+                <span>📚 ${escapeHtml(log.subject)}</span>
+              </div>
+              <h3 class="log-title" onclick="openDetailView('${log.id}')" style="cursor:pointer;">${escapeHtml(log.title)}</h3>
+              <p class="log-goal">${escapeHtml(log.goal || log.experimentPurpose || "실습 목표 미입력")}</p>
+              <div class="chip-list">
+                <span class="chip">⭐ 평균 ${avgScore} / 5.0</span>
+                ${log.bakingLoss ? `<span class="chip">손실률 ${escapeHtml(log.bakingLoss)}%</span>` : ""}
+                ${topVars.map(v => `<span class="chip">${escapeHtml(v.name)}: ${escapeHtml(v.value)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="log-card-footer">
+              <button class="btn btn-primary btn-sm" onclick="openDetailView('${log.id}')">상세보기 · PDF</button>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="openEditLogEditor('${log.id}')">수정</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteLog('${log.id}')">삭제</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function calcAverageSensory(sensoryArr) {
+      if (!sensoryArr || sensoryArr.length === 0) return "-";
+      const sum = sensoryArr.reduce((acc, s) => acc + Number(s.score || 0), 0);
+      return (sum / sensoryArr.length).toFixed(1);
+    }
+
+    // ==================== HEXAGONAL WARM BROWN RADAR CHART (SVG) ====================
+    function renderWarmRadarSVG(sensoryArr, size = 290) {
+      const items = (sensoryArr && sensoryArr.length > 0)
+        ? sensoryArr.slice(0, 6)
+        : DEFAULT_SENSORY_LABELS.map(l => ({ label: l, score: 0 }));
+
+      const n = items.length;
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxR = size * 0.34;
+      const levels = [1, 2, 3, 4, 5];
+
+      const getPoint = (idx, val) => {
+        const angle = (Math.PI * 2 * idx) / n - Math.PI / 2;
+        const r = (val / 5) * maxR;
+        return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+      };
+
+      let gridPolygons = levels.map(lv => {
+        const pts = items.map((_, i) => getPoint(i, lv).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="${lv % 2 === 0 ? 'rgba(243,233,220,0.45)' : 'none'}" stroke="#D9C5B0" stroke-width="1" />`;
+      }).join("");
+
+      let axesLines = items.map((item, i) => {
+        const [x2, y2] = getPoint(i, 5);
+        const [lx, ly] = getPoint(i, 6.15);
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#DECBB7" stroke-width="1" stroke-dasharray="3,3" />
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#4A2E1E" font-size="11.5" font-weight="700">
+            ${escapeHtml(item.label)} (${Number(item.score).toFixed(1)})
+          </text>
+        `;
+      }).join("");
+
+      const dataPoints = items.map((item, i) => getPoint(i, Number(item.score || 0)));
+      const dataPolygon = dataPoints.map(p => p.join(",")).join(" ");
+      const dots = dataPoints.map(([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="4.2" fill="#7B4B31" stroke="#FFFDF9" stroke-width="1.5" />`
+      ).join("");
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="max-width:100%; height:auto;">
+          <defs>
+            <linearGradient id="warmBrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C48A5A" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#7B4B31" stop-opacity="0.65" />
+            </linearGradient>
+          </defs>
+          ${gridPolygons}
+          ${axesLines}
+          <polygon points="${dataPolygon}" fill="url(#warmBrownGrad)" stroke="#6E4229" stroke-width="2.2" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    // ==================== DETAIL VIEW ====================
+    function openDetailView(id) {
+      const log = logs.find(l => l.id === id);
+      if (!log) return;
+      currentDetailId = id;
+
+      document.getElementById("detailEditBtn").onclick = () => openEditLogEditor(id);
+      document.getElementById("detailDeleteBtn").onclick = () => deleteLog(id);
+
+      const relatedTerms = terms.filter(t => (t.relatedLogIds || "").split(",").includes(id));
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="print-only-header">
+          <div><strong>My Food Lab</strong> · 전공 실습·실험 포트폴리오</div>
+          <div>작성자: <strong>${STUDENT_NAME}</strong> | 실습일: <strong>${escapeHtml(log.date)}</strong></div>
+        </div>
+
+        <div style="border-bottom:1.5px solid var(--cream-border); padding-bottom:16px; margin-bottom:20px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="badge">${escapeHtml(log.category)}</span>
+            <span class="badge badge-sample">${escapeHtml(log.sampleType || "단독 실습")}</span>
+            <span class="chip">📅 ${escapeHtml(log.date)}</span>
+            <span class="chip">📚 ${escapeHtml(log.subject)}</span>
+            ${log.location ? `<span class="chip">📍 ${escapeHtml(log.location)}</span>` : ""}
+            ${log.team ? `<span class="chip">👥 ${escapeHtml(log.team)}</span>` : ""}
+          </div>
+          <h1 style="margin:6px 0 8px; font-size:1.6rem; color:var(--brown-deep);">${escapeHtml(log.title)}</h1>
+          ${log.goal ? `<p style="margin:4px 0; font-size:0.92rem;"><strong>🎯 실습 목표:</strong> ${escapeHtml(log.goal)}</p>` : ""}
+          ${log.experimentPurpose ? `<p style="margin:4px 0; font-size:0.92rem;"><strong>🔬 실험 목적:</strong> ${escapeHtml(log.experimentPurpose)}</p>` : ""}
+          ${log.storage ? `<p style="margin:4px 0; font-size:0.88rem; color:var(--text-sub);"><strong>🧊 보관 방법:</strong> ${escapeHtml(log.storage)}</p>` : ""}
+        </div>
+
+        <div class="detail-layout">
+          <div>
+            <div class="form-section">
+              <h3 class="form-section-title">🥣 재료 및 배합량 (g / ml)</h3>
+              <table class="dynamic-table">
+                <thead>
+                  <tr><th>재료명</th><th>배합량</th><th>비고</th></tr>
+                </thead>
+                <tbody>
+                  ${(log.ingredients || []).map(ing => `
+                    <tr>
+                      <td><strong>${escapeHtml(ing.name)}</strong></td>
+                      <td>${escapeHtml(ing.amount)} ${escapeHtml(ing.unit || "g")}</td>
+                      <td style="color:var(--text-sub);">${escapeHtml(ing.note || "-")}</td>
+                    </tr>
+                  `).join("") || `<tr><td colspan="3">등록된 재료가 없습니다.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">🌡️ 공정 · 실험 변수 및 수율</h3>
+              <div class="chip-list" style="margin-bottom:12px;">
+                ${log.totalWeight ? `<span class="chip">반죽 총량: <strong>${escapeHtml(log.totalWeight)}g</strong></span>` : ""}
+                ${log.splitCount ? `<span class="chip">분할: <strong>${escapeHtml(log.splitCount)}개</strong> (개당 ${escapeHtml(log.unitWeight || "-")}g)</span>` : ""}
+                ${log.finalWeight ? `<span class="chip">최종 중량: <strong>${escapeHtml(log.finalWeight)}g</strong></span>` : ""}
+                ${log.bakingLoss ? `<span class="chip">손실률: <strong>${escapeHtml(log.bakingLoss)}%</strong></span>` : ""}
+              </div>
+              <table class="dynamic-table">
+                <thead>
+                  <tr><th>공정 / 측정 항목</th><th>측정값 / 조건</th><th>세부 메모</th></tr>
+                </thead>
+                <tbody>
+                  ${(log.processVars || []).map(v => `
+                    <tr>
+                      <td><strong>${escapeHtml(v.name)}</strong></td>
+                      <td>${escapeHtml(v.value)}</td>
+                      <td style="color:var(--text-sub);">${escapeHtml(v.note || "-")}</td>
+                    </tr>
+                  `).join("") || `<tr><td colspan="3">등록된 공정 변수가 없습니다.</td></tr>`}
+                </tbody>
+              </table>
+
+              <h4 style="margin:14px 0 6px; font-size:0.9rem; color:var(--brown-deep);">📋 제조 및 실험 과정</h4>
+              <div style="white-space:pre-line; font-size:0.88rem; line-height:1.65; background:var(--cream-bg); padding:12px; border-radius:8px; border:1px solid var(--cream-border);">
+                ${escapeHtml(log.recipeSteps || "기록된 과정이 없습니다.")}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="radar-box" style="margin-bottom:18px;">
+              <h3 style="margin:0 0 6px; font-size:1rem; color:var(--brown-deep);">🍯 관능 평가 레이더 차트</h3>
+              <div style="font-size:0.82rem; color:var(--brown-warm); font-weight:700; margin-bottom:6px;">
+                종합 평균 평점: ⭐ ${calcAverageSensory(log.sensory)} / 5.0
+              </div>
+              ${renderWarmRadarSVG(log.sensory, 285)}
+              ${(log.sensory && log.sensory.length > 6) ? `
+                <div class="chip-list" style="justify-content:center; margin-top:8px;">
+                  ${log.sensory.slice(6).map(s => `<span class="chip">${escapeHtml(s.label)}: ${Number(s.score).toFixed(1)}점</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            ${relatedTerms.length > 0 ? `
+              <div class="form-section">
+                <h3 class="form-section-title">📖 연결된 전공 용어</h3>
+                ${relatedTerms.map(t => `
+                  <div style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed var(--cream-border);">
+                    <strong style="color:var(--brown-deep);">${escapeHtml(t.termKo)}</strong>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">(${escapeHtml(t.termEn)})</span>
+                    <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-sub);">${escapeHtml(t.definition)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+
+        ${(log.photos && log.photos.length > 0) ? `
+          <div class="form-section">
+            <h3 class="form-section-title">📷 실습 상황 및 결과 사진</h3>
+            <div class="photo-preview-grid" style="grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));">
+              ${log.photos.map(p => `
+                <div class="photo-item">
+                  <img src="${p.dataUrl}" style="height:160px;" />
+                  <div style="padding:8px; font-size:0.8rem; color:var(--brown-deep);">${escapeHtml(p.caption || "실습 기록 사진")}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="form-section">
+          <h3 class="form-section-title">🔬 실험 고찰 · 실패 원인 분석 및 소감문</h3>
+          <div class="form-grid">
+            <div style="background:var(--cream-bg); padding:12px; border-radius:10px; border:1px solid var(--cream-border);">
+              <strong style="color:var(--success); font-size:0.86rem;">✅ 잘된 점</strong>
+              <p style="margin:6px 0 0; font-size:0.86rem; white-space:pre-line; line-height:1.55;">${escapeHtml(log.wellDone || "-")}</p>
+            </div>
+            <div style="background:var(--cream-bg); padding:12px; border-radius:10px; border:1px solid var(--cream-border);">
+              <strong style="color:var(--danger); font-size:0.86rem;">🔍 실패 원인 분석</strong>
+              <p style="margin:6px 0 0; font-size:0.86rem; white-space:pre-line; line-height:1.55;">${escapeHtml(log.failureAnalysis || "-")}</p>
+            </div>
+            <div style="background:var(--cream-bg); padding:12px; border-radius:10px; border:1px solid var(--cream-border);">
+              <strong style="color:var(--brown-warm); font-size:0.86rem;">🛠️ 다음 실습 개선점</strong>
+              <p style="margin:6px 0 0; font-size:0.86rem; white-space:pre-line; line-height:1.55;">${escapeHtml(log.improvement || "-")}</p>
+            </div>
+            <div style="background:var(--cream-bg); padding:12px; border-radius:10px; border:1px solid var(--cream-border);">
+              <strong style="color:var(--brown-deep); font-size:0.86rem;">💭 실습 소감문</strong>
+              <p style="margin:6px 0 0; font-size:0.86rem; white-space:pre-line; line-height:1.55;">${escapeHtml(log.reflection || "-")}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      switchView("detail");
+    }
+
+    // ==================== EDITOR FORM & UNDO/CONFIRM ====================
+    function resetDeletedHistory() {
+      deletedHistory = { ingredient: [], process: [], sensory: [] };
+      updateUndoButtons();
+    }
+
+    function updateUndoButtons() {
+      const ingBtn = document.getElementById("undoIngredientBtn");
+      const proBtn = document.getElementById("undoProcessBtn");
+      const senBtn = document.getElementById("undoSensoryBtn");
+      if (ingBtn) ingBtn.style.display = deletedHistory.ingredient.length > 0 ? "inline-flex" : "none";
+      if (proBtn) proBtn.style.display = deletedHistory.process.length > 0 ? "inline-flex" : "none";
+      if (senBtn) senBtn.style.display = deletedHistory.sensory.length > 0 ? "inline-flex" : "none";
+    }
+
+    function undoDeletedRow(type) {
+      const stack = deletedHistory[type];
+      if (!stack || stack.length === 0) return;
+      const item = stack.pop();
+      updateUndoButtons();
+
+      if (type === "ingredient") {
+        addIngredientRow(item.name, item.amount, item.unit, item.note);
+      } else if (type === "process") {
+        addProcessVarRow(item.name, item.value, item.note);
+      } else if (type === "sensory") {
+        appendSensoryCard(item.label, item.score, false);
+      }
+      showToast("삭제했던 항목을 복구했습니다.");
+    }
+
+    function setFinalWeightVisible(show) {
+      const grp = document.getElementById("finalWeightGroup");
+      const btn = document.getElementById("toggleFinalWeightBtn");
+      if (show) {
+        grp.classList.remove("hidden");
+        btn.textContent = "− 최종 중량 칸 숨기기";
+      } else {
+        grp.classList.add("hidden");
+        btn.textContent = "+ 최종 중량 추가하기";
+      }
+    }
+
+    function toggleFinalWeightSection() {
+      const grp = document.getElementById("finalWeightGroup");
+      const isHidden = grp.classList.contains("hidden");
+      setFinalWeightVisible(isHidden);
+    }
+
+    function openNewLogEditor() {
+      resetDeletedHistory();
+      document.getElementById("editorTitle").textContent = "✍️ 새 실습 일지 작성";
+      document.getElementById("editLogId").value = "";
+      document.getElementById("f_scratchpad").value = "";
+      document.getElementById("f_date").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("f_subject").value = "";
+      document.getElementById("f_title").value = "";
+      document.getElementById("f_category").value = "제과";
+      document.getElementById("f_sampleType").value = "단독 실습";
+      document.getElementById("f_team").value = "";
+      document.getElementById("f_location").value = "";
+      document.getElementById("f_storage").value = "";
+      document.getElementById("f_goal").value = "";
+      document.getElementById("f_experimentPurpose").value = "";
+      document.getElementById("f_totalWeight").value = "";
+      document.getElementById("f_splitCount").value = "";
+      document.getElementById("f_unitWeight").value = "";
+      document.getElementById("f_finalWeight").value = "";
+      document.getElementById("f_bakingLoss").value = "";
+      setFinalWeightVisible(false);
+
+      document.getElementById("f_recipeSteps").value = "";
+      document.getElementById("f_wellDone").value = "";
+      document.getElementById("f_failureAnalysis").value = "";
+      document.getElementById("f_improvement").value = "";
+      document.getElementById("f_reflection").value = "";
+
+      document.getElementById("ingredientRows").innerHTML = "";
+      addIngredientRow();
+      addIngredientRow();
+
+      document.getElementById("processVarRows").innerHTML = "";
+      addProcessVarRow("반죽 온도", "", "");
+      addProcessVarRow("발효기 온도 / 습도", "", "");
+      addProcessVarRow("오븐 온도 / 시간", "", "");
+
+      renderSensoryInputs(DEFAULT_SENSORY_LABELS.map(l => ({ label: l, score: 4.0 })));
+      currentPhotos = [];
+      renderPhotoPreviews();
+
+      switchView("editor");
+    }
+
+    function openEditLogEditor(id) {
+      const log = logs.find(l => l.id === id);
+      if (!log) return;
+
+      resetDeletedHistory();
+      document.getElementById("editorTitle").textContent = "✏️ 실습 일지 수정";
+      document.getElementById("editLogId").value = log.id;
+      document.getElementById("f_scratchpad").value = log.scratchpad || "";
+      document.getElementById("f_date").value = log.date || "";
+      document.getElementById("f_subject").value = log.subject || "";
+      document.getElementById("f_title").value = log.title || "";
+      document.getElementById("f_category").value = log.category || "제과";
+      document.getElementById("f_sampleType").value = log.sampleType || "단독 실습";
+      document.getElementById("f_team").value = log.team || "";
+      document.getElementById("f_location").value = log.location || "";
+      document.getElementById("f_storage").value = log.storage || "";
+      document.getElementById("f_goal").value = log.goal || "";
+      document.getElementById("f_experimentPurpose").value = log.experimentPurpose || "";
+      document.getElementById("f_totalWeight").value = log.totalWeight || "";
+      document.getElementById("f_splitCount").value = log.splitCount || "";
+      document.getElementById("f_unitWeight").value = log.unitWeight || "";
+      document.getElementById("f_finalWeight").value = log.finalWeight || "";
+      document.getElementById("f_bakingLoss").value = log.bakingLoss || "";
+      setFinalWeightVisible(Boolean(log.finalWeight || log.bakingLoss));
+
+      document.getElementById("f_recipeSteps").value = log.recipeSteps || "";
+      document.getElementById("f_wellDone").value = log.wellDone || "";
+      document.getElementById("f_failureAnalysis").value = log.failureAnalysis || "";
+      document.getElementById("f_improvement").value = log.improvement || "";
+      document.getElementById("f_reflection").value = log.reflection || "";
+
+      const ingBody = document.getElementById("ingredientRows");
+      ingBody.innerHTML = "";
+      (log.ingredients || []).forEach(i => addIngredientRow(i.name, i.amount, i.unit, i.note));
+      if (!log.ingredients || log.ingredients.length === 0) addIngredientRow();
+
+      const varBody = document.getElementById("processVarRows");
+      varBody.innerHTML = "";
+      (log.processVars || []).forEach(v => addProcessVarRow(v.name, v.value, v.note));
+      if (!log.processVars || log.processVars.length === 0) addProcessVarRow();
+
+      renderSensoryInputs(log.sensory && log.sensory.length > 0
+        ? log.sensory
+        : DEFAULT_SENSORY_LABELS.map(l => ({ label: l, score: 4.0 })));
+
+      currentPhotos = JSON.parse(JSON.stringify(log.photos || []));
+      renderPhotoPreviews();
+
+      switchView("editor");
+    }
+
+    function addIngredientRow(name = "", amount = "", unit = "g", note = "") {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="ing-name" value="${escapeHtml(name)}" placeholder="예: 박력분, 우유" /></td>
+        <td><input type="number" step="0.1" class="ing-amount" value="${escapeHtml(amount)}" placeholder="0" /></td>
+        <td>
+          <select class="ing-unit">
+            <option value="g" ${unit === "g" ? "selected" : ""}>g</option>
+            <option value="ml" ${unit === "ml" ? "selected" : ""}>ml</option>
+          </select>
+        </td>
+        <td><input type="text" class="ing-note" value="${escapeHtml(note)}" placeholder="메모" /></td>
+        <td style="text-align:center;"><button type="button" class="btn btn-danger btn-sm" onclick="removeIngredientRow(this)">✕</button></td>
+      `;
+      document.getElementById("ingredientRows").appendChild(tr);
+    }
+
+    function removeIngredientRow(btn) {
+      const tr = btn.closest("tr");
+      const item = {
+        name: tr.querySelector(".ing-name").value.trim(),
+        amount: tr.querySelector(".ing-amount").value.trim(),
+        unit: tr.querySelector(".ing-unit").value,
+        note: tr.querySelector(".ing-note").value.trim()
+      };
+      if ((item.name || item.amount || item.note) && !confirm(`'${item.name || "재료"}' 항목을 삭제하시겠습니까?`)) {
+        return;
+      }
+      if (item.name || item.amount || item.note) {
+        deletedHistory.ingredient.push(item);
+        updateUndoButtons();
+      }
+      tr.remove();
+    }
+
+    function addProcessVarRow(name = "", value = "", note = "") {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="var-name" value="${escapeHtml(name)}" placeholder="예: pH, Brix, 발효 시간" /></td>
+        <td><input type="text" class="var-value" value="${escapeHtml(value)}" placeholder="예: 160(섭씨) → 160℃" /></td>
+        <td><input type="text" class="var-note" value="${escapeHtml(note)}" placeholder="세부 메모" /></td>
+        <td style="text-align:center;"><button type="button" class="btn btn-danger btn-sm" onclick="removeProcessVarRow(this)">✕</button></td>
+      `;
+      document.getElementById("processVarRows").appendChild(tr);
+    }
+
+    function removeProcessVarRow(btn) {
+      const tr = btn.closest("tr");
+      const item = {
+        name: tr.querySelector(".var-name").value.trim(),
+        value: tr.querySelector(".var-value").value.trim(),
+        note: tr.querySelector(".var-note").value.trim()
+      };
+      if ((item.name || item.value || item.note) && !confirm(`'${item.name || "측정 변수"}' 항목을 삭제하시겠습니까?`)) {
+        return;
+      }
+      if (item.name || item.value || item.note) {
+        deletedHistory.process.push(item);
+        updateUndoButtons();
+      }
+      tr.remove();
+    }
+
+    function calcYieldMetrics() {
+      const total = parseFloat(document.getElementById("f_totalWeight").value);
+      const count = parseFloat(document.getElementById("f_splitCount").value);
+      const finalW = parseFloat(document.getElementById("f_finalWeight").value);
+
+      document.getElementById("f_unitWeight").value = (total > 0 && count > 0)
+        ? (total / count).toFixed(1)
+        : "";
+
+      document.getElementById("f_bakingLoss").value = (total > 0 && finalW > 0 && total >= finalW)
+        ? (((total - finalW) / total) * 100).toFixed(1)
+        : "";
+    }
+
+    function renderSensoryInputs(items) {
+      const container = document.getElementById("sensoryGrid");
+      container.innerHTML = "";
+      items.forEach((item, idx) => appendSensoryCard(item.label, item.score, idx < 6));
+    }
+
+    function appendSensoryCard(label = "", score = 4.0, isCore = false) {
+      const container = document.getElementById("sensoryGrid");
+      const div = document.createElement("div");
+      div.className = "sensory-item";
+      div.innerHTML = `
+        <div class="sensory-item-top">
+          ${isCore
+            ? `<span class="sen-label-text">${escapeHtml(label)}</span>`
+            : `<input type="text" class="sen-label-input text-input" style="padding:3px 7px; font-size:0.8rem; width:120px;" value="${escapeHtml(label)}" placeholder="항목명 입력" />`
+          }
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="sensory-score-badge">${Number(score).toFixed(1)}점</span>
+            ${!isCore ? `<button type="button" class="btn btn-danger btn-sm" style="padding:2px 6px;" onclick="removeSensoryCard(this)">✕</button>` : ""}
+          </div>
+        </div>
+        <input type="range" min="0" max="5" step="0.5" value="${score}" oninput="this.previousElementSibling.querySelector('.sensory-score-badge').textContent = Number(this.value).toFixed(1) + '점'" />
+      `;
+      container.appendChild(div);
+    }
+
+    function removeSensoryCard(btn) {
+      const card = btn.closest(".sensory-item");
+      const label = card.querySelector(".sen-label-input")?.value.trim() || "추가 평가 항목";
+      const score = parseFloat(card.querySelector("input[type='range']").value);
+      if (!confirm(`'${label}' 평가 항목을 삭제하시겠습니까?`)) return;
+      deletedHistory.sensory.push({ label, score });
+      updateUndoButtons();
+      card.remove();
+    }
+
+    function addSensoryItem() {
+      appendSensoryCard("", 4.0, false);
+    }
+
+    // Photo Compression & Preview
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDim = 900;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL("image/jpeg", 0.78);
+            currentPhotos.push({ dataUrl: compressed, caption: file.name.replace(/\.[^.]+$/, "") });
+            renderPhotoPreviews();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById("photoPreviewGrid");
+      grid.innerHTML = currentPhotos.map((p, idx) => `
+        <div class="photo-item">
+          <img src="${p.dataUrl}" />
+          <button type="button" class="photo-remove-btn" onclick="removePhoto(${idx})">✕</button>
+          <input type="text" value="${escapeHtml(p.caption || "")}" placeholder="사진 설명 (예: 단면 기공)" oninput="currentPhotos[${idx}].caption = this.value" />
+        </div>
+      `).join("");
+    }
+
+    function removePhoto(idx) {
+      if (!confirm("이 사진을 삭제하시겠습니까?")) return;
+      currentPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    function saveLogForm() {
+      const title = convertTempShortcut(document.getElementById("f_title").value).trim();
+      const date = document.getElementById("f_date").value;
+      const subject = convertTempShortcut(document.getElementById("f_subject").value).trim();
+
+      if (!title || !date) {
+        showToast("실습 날짜와 품목명(실습명)은 필수 입력 항목입니다.");
+        return;
+      }
+
+      const ingredients = Array.from(document.querySelectorAll("#ingredientRows tr")).map(tr => ({
+        name: convertTempShortcut(tr.querySelector(".ing-name").value).trim(),
+        amount: tr.querySelector(".ing-amount").value.trim(),
+        unit: tr.querySelector(".ing-unit").value,
+        note: convertTempShortcut(tr.querySelector(".ing-note").value).trim()
+      })).filter(i => i.name || i.amount);
+
+      const processVars = Array.from(document.querySelectorAll("#processVarRows tr")).map(tr => ({
+        name: convertTempShortcut(tr.querySelector(".var-name").value).trim(),
+        value: convertTempShortcut(tr.querySelector(".var-value").value).trim(),
+        note: convertTempShortcut(tr.querySelector(".var-note").value).trim()
+      })).filter(v => v.name || v.value);
+
+      const sensory = Array.from(document.querySelectorAll("#sensoryGrid .sensory-item")).map(div => {
+        const coreLabel = div.querySelector(".sen-label-text");
+        const customInput = div.querySelector(".sen-label-input");
+        const label = coreLabel
+          ? coreLabel.textContent.trim()
+          : (customInput ? convertTempShortcut(customInput.value).trim() : "기타");
+        const score = parseFloat(div.querySelector("input[type='range']").value);
+        return { label: label || "항목", score };
+      });
+
+      const finalWeightVisible = !document.getElementById("finalWeightGroup").classList.contains("hidden");
+      const existingId = document.getElementById("editLogId").value;
+
+      const logObj = {
+        id: existingId || ("log-" + Date.now()),
+        date,
+        subject: subject || "전공실습",
+        title,
+        category: document.getElementById("f_category").value,
+        sampleType: document.getElementById("f_sampleType").value,
+        team: convertTempShortcut(document.getElementById("f_team").value).trim(),
+        location: convertTempShortcut(document.getElementById("f_location").value).trim(),
+        storage: convertTempShortcut(document.getElementById("f_storage").value).trim(),
+        goal: convertTempShortcut(document.getElementById("f_goal").value).trim(),
+        experimentPurpose: convertTempShortcut(document.getElementById("f_experimentPurpose").value).trim(),
+        totalWeight: document.getElementById("f_totalWeight").value.trim(),
+        splitCount: document.getElementById("f_splitCount").value.trim(),
+        unitWeight: document.getElementById("f_unitWeight").value.trim(),
+        finalWeight: finalWeightVisible ? document.getElementById("f_finalWeight").value.trim() : "",
+        bakingLoss: finalWeightVisible ? document.getElementById("f_bakingLoss").value.trim() : "",
+        scratchpad: convertTempShortcut(document.getElementById("f_scratchpad").value).trim(),
+        ingredients,
+        processVars,
+        recipeSteps: convertTempShortcut(document.getElementById("f_recipeSteps").value).trim(),
+        sensory,
+        photos: currentPhotos,
+        wellDone: convertTempShortcut(document.getElementById("f_wellDone").value).trim(),
+        failureAnalysis: convertTempShortcut(document.getElementById("f_failureAnalysis").value).trim(),
+        improvement: convertTempShortcut(document.getElementById("f_improvement").value).trim(),
+        reflection: convertTempShortcut(document.getElementById("f_reflection").value).trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      if (existingId) {
+        const idx = logs.findIndex(l => l.id === existingId);
+        if (idx >= 0) logs[idx] = logObj;
+      } else {
+        logs.unshift(logObj);
+      }
+
+      saveLocalData();
+      renderAll();
+      syncToCloud(false);
+      showToast("실습 일지가 저장되고 Google Sheets에 동기화되었습니다!");
+      openDetailView(logObj.id);
+    }
+
+    function deleteLog(id) {
+      if (!confirm("이 실습 일지를 정말 삭제하시겠습니까?")) return;
+      logs = logs.filter(l => l.id !== id);
+      saveLocalData();
+      renderAll();
+      syncToCloud(false);
+      showToast("실습 일지가 삭제되었습니다.");
+      switchView("dashboard");
+    }
+
+    // ==================== COMPARE VIEW ====================
+    function populateCompareSelects() {
+      const selA = document.getElementById("compareSelectA");
+      const selB = document.getElementById("compareSelectB");
+      if (!selA || !selB) return;
+
+      const prevA = selA.value;
+      const prevB = selB.value;
+
+      const options = logs.map(l =>
+        `<option value="${l.id}">[${escapeHtml(l.date)}] ${escapeHtml(l.title)} (${escapeHtml(l.sampleType || "단독")})</option>`
+      ).join("");
+
+      selA.innerHTML = options;
+      selB.innerHTML = options;
+
+      if (prevA && logs.some(l => l.id === prevA)) selA.value = prevA;
+      else if (logs[0]) selA.value = logs[0].id;
+
+      if (prevB && logs.some(l => l.id === prevB)) selB.value = prevB;
+      else if (logs[1]) selB.value = logs[1].id;
+      else if (logs[0]) selB.value = logs[0].id;
+    }
+
+    function renderCompareView() {
+      const idA = document.getElementById("compareSelectA").value;
+      const idB = document.getElementById("compareSelectB").value;
+      const a = logs.find(l => l.id === idA);
+      const b = logs.find(l => l.id === idB);
+      const area = document.getElementById("compareResultArea");
+
+      if (!a || !b) {
+        area.innerHTML = `<p style="color:var(--text-muted);">비교할 실습 일지를 2개 이상 등록해 주세요.</p>`;
+        return;
+      }
+
+      const photoA = (a.photos && a.photos[0]) ? `<img src="${a.photos[0].dataUrl}" style="width:100%; height:170px; object-fit:cover; border-radius:10px;" />` : `<div style="padding:28px; background:var(--cream-soft); border-radius:10px; text-align:center; color:var(--text-muted);">등록된 사진 없음</div>`;
+      const photoB = (b.photos && b.photos[0]) ? `<img src="${b.photos[0].dataUrl}" style="width:100%; height:170px; object-fit:cover; border-radius:10px;" />` : `<div style="padding:28px; background:var(--cream-soft); border-radius:10px; text-align:center; color:var(--text-muted);">등록된 사진 없음</div>`;
+
+      area.innerHTML = `
+        <div class="compare-grid">
+          <div class="compare-col">
+            <span class="badge">${escapeHtml(a.sampleType || "일지 A")}</span>
+            <h3 style="margin:8px 0 4px; color:var(--brown-deep);">${escapeHtml(a.title)}</h3>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">${escapeHtml(a.date)} · ${escapeHtml(a.subject)}</div>
+            ${photoA}
+            <div style="text-align:center; margin-top:12px;">
+              ${renderWarmRadarSVG(a.sensory, 240)}
+            </div>
+          </div>
+
+          <div class="compare-col">
+            <span class="badge badge-sample">${escapeHtml(b.sampleType || "일지 B")}</span>
+            <h3 style="margin:8px 0 4px; color:var(--brown-deep);">${escapeHtml(b.title)}</h3>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">${escapeHtml(b.date)} · ${escapeHtml(b.subject)}</div>
+            ${photoB}
+            <div style="text-align:center; margin-top:12px;">
+              ${renderWarmRadarSVG(b.sensory, 240)}
+            </div>
+          </div>
+        </div>
+
+        <table class="compare-table">
+          <tr>
+            <th>실험 목적</th>
+            <td>${escapeHtml(a.experimentPurpose || a.goal || "-")}</td>
+            <td>${escapeHtml(b.experimentPurpose || b.goal || "-")}</td>
+          </tr>
+          <tr>
+            <th>재료 및 배합량</th>
+            <td>${(a.ingredients || []).map(i => `• ${escapeHtml(i.name)}: <strong>${escapeHtml(i.amount)}${escapeHtml(i.unit || "g")}</strong>`).join("<br/>") || "-"}</td>
+            <td>${(b.ingredients || []).map(i => `• ${escapeHtml(i.name)}: <strong>${escapeHtml(i.amount)}${escapeHtml(i.unit || "g")}</strong>`).join("<br/>") || "-"}</td>
+          </tr>
+          <tr>
+            <th>공정 · 실험 변수</th>
+            <td>${(a.processVars || []).map(v => `• ${escapeHtml(v.name)}: <strong>${escapeHtml(v.value)}</strong>`).join("<br/>") || "-"}</td>
+            <td>${(b.processVars || []).map(v => `• ${escapeHtml(v.name)}: <strong>${escapeHtml(v.value)}</strong>`).join("<br/>") || "-"}</td>
+          </tr>
+          <tr>
+            <th>분할 / 손실률</th>
+            <td>총량 ${escapeHtml(a.totalWeight || "-")}g · 분할 ${escapeHtml(a.splitCount || "-")}개 (개당 ${escapeHtml(a.unitWeight || "-")}g)${a.bakingLoss ? ` · 손실률 ${escapeHtml(a.bakingLoss)}%` : ""}</td>
+            <td>총량 ${escapeHtml(b.totalWeight || "-")}g · 분할 ${escapeHtml(b.splitCount || "-")}개 (개당 ${escapeHtml(b.unitWeight || "-")}g)${b.bakingLoss ? ` · 손실률 ${escapeHtml(b.bakingLoss)}%` : ""}</td>
+          </tr>
+          <tr>
+            <th>관능 평균 점수</th>
+            <td><strong>⭐ ${calcAverageSensory(a.sensory)} / 5.0</strong></td>
+            <td><strong>⭐ ${calcAverageSensory(b.sensory)} / 5.0</strong></td>
+          </tr>
+          <tr>
+            <th>실패 원인 & 개선점</th>
+            <td><strong>원인:</strong> ${escapeHtml(a.failureAnalysis || "-")}<br/><strong>개선:</strong> ${escapeHtml(a.improvement || "-")}</td>
+            <td><strong>원인:</strong> ${escapeHtml(b.failureAnalysis || "-")}<br/><strong>개선:</strong> ${escapeHtml(b.improvement || "-")}</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    // ==================== DICTIONARY VIEW ====================
+    function renderDictionary() {
+      const relatedSel = document.getElementById("t_relatedLog");
+      if (relatedSel) {
+        const currentRelated = relatedSel.value;
+        relatedSel.innerHTML = `<option value="">연결할 실습 일지 선택 (선택사항)</option>` +
+          logs.map(l => `<option value="${l.id}">[${escapeHtml(l.date)}] ${escapeHtml(l.title)}</option>`).join("");
+        if (currentRelated) relatedSel.value = currentRelated;
+      }
+
+      const subFilter = document.getElementById("termSubjectFilter");
+      const currentSub = subFilter.value;
+      const subjects = Array.from(new Set(terms.map(t => t.subject).filter(Boolean)));
+      subFilter.innerHTML = `<option value="ALL">전체 과목</option>` +
+        subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      if (subjects.includes(currentSub)) subFilter.value = currentSub;
+
+      const kw = (document.getElementById("termSearchInput").value || "").toLowerCase().trim();
+      const filtered = terms.filter(t => {
+        if (subFilter.value !== "ALL" && t.subject !== subFilter.value) return false;
+        if (!kw) return true;
+        return [t.termKo, t.termEn, t.subject, t.definition].join(" ").toLowerCase().includes(kw);
+      });
+
+      const grid = document.getElementById("termGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted);">
+          등록된 전공 용어가 없습니다. 위 입력칸에서 수업 시간에 배운 낯선 용어를 직접 정리해 보세요!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const linkedLog = logs.find(l => l.id === t.relatedLogIds);
+        return `
+          <div class="term-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="chip" style="margin-bottom:6px; display:inline-block;">${escapeHtml(t.subject || "전공일반")}</span>
+                <h3 style="margin:2px 0; font-size:1.05rem; color:var(--brown-deep);">${escapeHtml(t.termKo)}</h3>
+                ${t.termEn ? `<div style="font-size:0.8rem; color:var(--brown-warm); font-weight:600;">${escapeHtml(t.termEn)}</div>` : ""}
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-outline btn-sm" onclick="openEditTerm('${t.id}')">✏️ 수정</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteTerm('${t.id}')">삭제</button>
+              </div>
+            </div>
+            <p style="margin:6px 0; font-size:0.86rem; line-height:1.58; color:var(--text-main); white-space:pre-line;">${escapeHtml(t.definition)}</p>
+            ${linkedLog ? `
+              <div style="margin-top:auto; padding-top:8px; border-top:1px dashed var(--cream-border);">
+                <button class="btn btn-outline btn-sm" onclick="openDetailView('${linkedLog.id}')">🔗 관련 실습: ${escapeHtml(linkedLog.title)}</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openEditTerm(id) {
+      const term = terms.find(t => t.id === id);
+      if (!term) return;
+
+      renderDictionary();
+      document.getElementById("editTermId").value = term.id;
+      document.getElementById("termFormTitle").textContent = "✏️ 전공 용어 수정하기";
+      document.getElementById("t_termKo").value = term.termKo || "";
+      document.getElementById("t_termEn").value = term.termEn || "";
+      document.getElementById("t_subject").value = term.subject || "";
+      document.getElementById("t_relatedLog").value = term.relatedLogIds || "";
+      document.getElementById("t_definition").value = term.definition || "";
+      document.getElementById("cancelTermEditBtn").classList.remove("hidden");
+      document.getElementById("saveTermBtn").textContent = "💾 수정 내용 저장";
+      document.getElementById("termFormTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetTermForm() {
+      document.getElementById("editTermId").value = "";
+      document.getElementById("termFormTitle").textContent = "➕ 새 전공 용어 직접 등록하기";
+      document.getElementById("t_termKo").value = "";
+      document.getElementById("t_termEn").value = "";
+      document.getElementById("t_subject").value = "";
+      document.getElementById("t_relatedLog").value = "";
+      document.getElementById("t_definition").value = "";
+      document.getElementById("cancelTermEditBtn").classList.add("hidden");
+      document.getElementById("saveTermBtn").textContent = "💾 용어 사전에 저장";
+    }
+
+    function saveTerm() {
+      const termKo = convertTempShortcut(document.getElementById("t_termKo").value).trim();
+      const definition = convertTempShortcut(document.getElementById("t_definition").value).trim();
+      if (!termKo || !definition) {
+        showToast("용어명(한글)과 나만의 뜻풀이를 입력해 주세요.");
+        return;
+      }
+
+      const editId = document.getElementById("editTermId").value;
+      const termData = {
+        id: editId || ("term-" + Date.now()),
+        termKo,
+        termEn: convertTempShortcut(document.getElementById("t_termEn").value).trim(),
+        subject: convertTempShortcut(document.getElementById("t_subject").value).trim() || "전공일반",
+        definition,
+        relatedLogIds: document.getElementById("t_relatedLog").value,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (editId) {
+        const idx = terms.findIndex(t => t.id === editId);
+        if (idx >= 0) terms[idx] = termData;
+        showToast("전공 용어가 수정되었습니다!");
+      } else {
+        terms.unshift(termData);
+        showToast("전공 용어가 사전에 저장되었습니다!");
+      }
+
+      resetTermForm();
+      saveLocalData();
+      renderDictionary();
+      renderDashboard();
+      syncToCloud(false);
+    }
+
+    function deleteTerm(id) {
+      if (!confirm("이 용어를 사전에서 삭제하시겠습니까?")) return;
+      if (document.getElementById("editTermId").value === id) {
+        resetTermForm();
+      }
+      terms = terms.filter(t => t.id !== id);
+      saveLocalData();
+      renderDictionary();
+      renderDashboard();
+      syncToCloud(false);
+      showToast("용어가 삭제되었습니다.");
+    }
+
+    // ==================== EXPORT / IMPORT ====================
+    function exportJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        owner: STUDENT_NAME,
+        logs,
+        terms
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MyFoodLab_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("전체 JSON 백업 파일이 다운로드되었습니다.");
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.logs)) logs = parsed.logs;
+          if (Array.isArray(parsed.terms)) terms = parsed.terms;
+          saveLocalData();
+          renderAll();
+          syncToCloud(false);
+          showToast("JSON 백업 데이터를 성공적으로 복원했습니다!");
+        } catch (err) {
+          showToast("올바른 JSON 백업 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function exportCSV() {
+      const headers = ["날짜", "과목명", "실습명", "카테고리", "시료구분", "실습목표", "실험목적", "재료목록", "공정변수", "평균평점", "잘된점", "실패원인분석", "개선점", "소감문"];
+      const rows = logs.map(l => [
+        l.date, l.subject, l.title, l.category, l.sampleType, l.goal, l.experimentPurpose,
+        (l.ingredients || []).map(i => `${i.name}(${i.amount}${i.unit})`).join("; "),
+        (l.processVars || []).map(v => `${v.name}:${v.value}`).join("; "),
+        calcAverageSensory(l.sensory),
+        l.wellDone, l.failureAnalysis, l.improvement, l.reflection
+      ].map(cell => `"${String(cell || "").replace(/"/g, '""')}"`).join(","));
+
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MyFoodLab_Logs_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast("CSV 파일이 다운로드되었습니다.");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>
